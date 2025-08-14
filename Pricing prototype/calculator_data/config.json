@@ -1,0 +1,54 @@
+{
+  "experience_levels": {
+    "junior": {
+      "name": "Junior Lawyer",
+      "hourly_rate": 200.0,
+      "description": "Entry-level legal professional"
+    },
+    "mid": {
+      "name": "Mid-level Lawyer",
+      "hourly_rate": 250.0,
+      "description": "3-7 years of experience"
+    },
+    "senior": {
+      "name": "Senior Lawyer",
+      "hourly_rate": 400.0,
+      "description": "7+ years of experience"
+    },
+    "partner": {
+      "name": "Partner",
+      "hourly_rate": 600.0,
+      "description": "Senior partner level"
+    }
+  },
+  "modular_services": {
+    "Contract Drafting": {
+      "Standard Employment Contract": 2500,
+      "NDA Template": 1200,
+      "Service Agreement": 3000,
+      "Partnership Agreement": 4500,
+      "Terms of Service": 2000
+    },
+    "Compliance Policies": {
+      "Data Privacy Policy (GDPR)": 3500,
+      "Employee Handbook": 4000,
+      "Code of Conduct": 2500,
+      "Anti-Harassment Policy": 1800,
+      "Whistleblower Policy": 2200
+    },
+    "Corporate Documents": {
+      "Articles of Incorporation": 1500,
+      "Bylaws": 2000,
+      "Board Resolutions": 800,
+      "Shareholder Agreements": 5000,
+      "Operating Agreement": 3500
+    },
+    "Intellectual Property": {
+      "Trademark Application Support": 2800,
+      "Copyright Registration": 1500,
+      "IP Assignment Agreement": 2200,
+      "Licensing Agreement": 4200,
+      "Non-Compete Agreement": 2000
+    }
+  }
+}

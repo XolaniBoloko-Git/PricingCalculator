@@ -1,0 +1,22 @@
+{% extends "base.html" %} {% block content %}
+<div class="container">
+  <h2>Welcome to the Legal Services Calculator</h2>
+  <p>
+    This tool helps you create quotes for legal services either by hourly rates
+    or modular fixed-price services.
+  </p>
+
+  <div class="options">
+    <a href="{{ url_for('integrated_quote') }}" class="btn"
+      >Create Integrated Legal Services Quote</a
+    >
+    <a href="{{ url_for('modular_quote') }}" class="btn"
+      >Create Modular Product Quote</a
+    >
+    <a href="{{ url_for('view_quotes') }}" class="btn">View Saved Quotes</a>
+    <a href="{{ url_for('manage_config') }}" class="btn"
+      >Manage Configuration</a
+    >
+  </div>
+</div>
+{% endblock %}

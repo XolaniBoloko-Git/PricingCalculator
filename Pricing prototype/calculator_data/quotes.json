@@ -1,0 +1,105 @@
+{
+  "1": {
+    "type": "modular",
+    "client_name": "",
+    "client_email": "",
+    "services": [
+      {
+        "category": "Contract Drafting",
+        "name": "Standard Employment Contract",
+        "price": 2500
+      },
+      {
+        "category": "Contract Drafting",
+        "name": "Terms of Service",
+        "price": 2000
+      },
+      {
+        "category": "Compliance Policies",
+        "name": "Anti-Harassment Policy",
+        "price": 1800
+      },
+      {
+        "category": "Corporate Documents",
+        "name": "Bylaws",
+        "price": 2000
+      },
+      {
+        "category": "Intellectual Property",
+        "name": "IP Assignment Agreement",
+        "price": 2200
+      }
+    ],
+    "total_cost": 10500,
+    "id": "1",
+    "created_at": "2025-08-13T21:43:54.408571"
+  },
+  "2": {
+    "type": "integrated",
+    "client_name": "",
+    "client_email": "",
+    "resources": [
+      {
+        "experience_level": "mid",
+        "level_name": "Mid-level Lawyer",
+        "hourly_rate": 250.0,
+        "hours": 25.0,
+        "cost": 6250.0
+      }
+    ],
+    "total_cost": 6250.0,
+    "total_hours": 25.0,
+    "id": "2",
+    "created_at": "2025-08-14T22:01:01.246604"
+  },
+  "3": {
+    "type": "modular",
+    "client_name": "Solomon Inc",
+    "client_email": "sol@123.com",
+    "services": [
+      {
+        "category": "Contract Drafting",
+        "name": "NDA Template",
+        "price": 1200
+      },
+      {
+        "category": "Compliance Policies",
+        "name": "Data Privacy Policy (GDPR)",
+        "price": 3500
+      },
+      {
+        "category": "Intellectual Property",
+        "name": "Non-Compete Agreement",
+        "price": 2000
+      }
+    ],
+    "total_cost": 6700,
+    "id": "3",
+    "created_at": "2025-08-14T22:02:10.838058"
+  },
+  "4": {
+    "type": "integrated",
+    "client_name": "",
+    "client_email": "",
+    "resources": [
+      {
+        "experience_level": "junior",
+        "level_name": "Junior Lawyer",
+        "hourly_rate": 200.0,
+        "hours": 20.0,
+        "cost": 4000.0
+      },
+      {
+        "experience_level": "senior",
+        "level_name": "Senior Lawyer",
+        "hourly_rate": 400.0,
+        "hours": 10.0,
+        "cost": 4000.0
+      }
+    ],
+    "total_cost": 8000.0,
+    "total_hours": 30.0,
+    "id": "4",
+    "created_at": "2025-08-14T22:15:38.963229"
+  }
+}

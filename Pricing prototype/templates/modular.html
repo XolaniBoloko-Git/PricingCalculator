@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Modular Services Calculator</h2>
+    
+    {% if not preview %}
+    <form method="POST">
+        <div class="form-group">
+            <label for="client_name">Client Name (optional):</label>
+            <input type="text" id="client_name" name="client_name">
+        </div>
+        
+        <div class="form-group">
+            <label for="client_email">Client Email (optional):</label>
+            <input type="email" id="client_email" name="client_email">
+        </div>
+        
+        <h3>Select Services</h3>
+        {% for category, service_list in services.items() %}
+        <div class="service-category">
+            <h4>{{ category }}</h4>
+            <div class="service-options">
+                {% for service_name, price in service_list.items() %}
+                <div class="service-option">
+                    <input type="checkbox" id="service_{{ category }}_{{ loop.index }}" 
+                           name="service_{{ loop.index }}" 
+                           value="{{ category }}|{{ service_name }}">
+                    <label for="service_{{ category }}_{{ loop.index }}">
+                        {{ service_name }} - ${{ price }}
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        <button type="submit" name="preview" class="btn">Preview Quote</button>
+    </form>
+    {% else %}
+    <div class="quote-summary">
+        <h3>Quote Summary</h3>
+        {% set current_category = namespace(value='') %}
+        {% for service in summary.services %}
+            {% if service.category != current_category.value %}
+                {% set current_category.value = service.category %}
+                <h4>{{ current_category.value }}</h4>
+            {% endif %}
+            <div class="service-item">
+                {{ service.name }} - ${{ service.price }}
+            </div>
+        {% endfor %}
+        
+        <div class="total">
+            <strong>TOTAL: ${{ summary.total_cost }}</strong>
+        </div>
+        
+        <form method="POST" style="display: inline;">
+            <input type="hidden" name="client_name" value="{{ summary.client_name }}">
+            <input type="hidden" name="client_email" value="{{ summary.client_email }}">
+            {% for service in summary.services %}
+            <input type="hidden" name="service_{{ loop.index }}" 
+                   value="{{ service.category }}|{{ service.name }}">
+            {% endfor %}
+            <button type="submit" name="save" class="btn">Save Quote</button>
+        </form>
+        <a href="{{ url_for('modular_quote') }}" class="btn">Make Changes</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

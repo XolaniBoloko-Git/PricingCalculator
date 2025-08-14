@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Legal Services Calculator Prototype{% endblock %}
+    </title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="brand-header">
+      <div class="brand-container">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <div class="logo-text">
+            <h1 class="brand-name">LineaBlu</h1>
+            <p class="brand-tagline">General Counsel at Your Fingertips</p>
+          </div>
+        </div>
+        <nav class="main-nav">
+          <a href="{{ url_for('index') }}" class="nav-link"
+            ><i class="fas fa-home"></i> Home</a
+          >
+          <a href="{{ url_for('integrated_quote') }}" class="nav-link"
+            ><i class="fas fa-calculator"></i> ILS Quote</a
+          >
+          <a href="{{ url_for('modular_quote') }}" class="nav-link"
+            ><i class="fas fa-calculator"></i> Modular Quote</a
+          >
+          <a href="{{ url_for('view_quotes') }}" class="nav-link"
+            ><i class="fas fa-file-invoice"></i> Quotes</a
+          >
+          <a href="{{ url_for('manage_config') }}" class="nav-link"
+            ><i class="fas fa-cog"></i> Configuration</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">{% block content %}{% endblock %}</main>
+    <!--
+    <footer>
+      <p>&copy; 2025 Letivo</p>
+    </footer>
+-->
+
+    <footer class="brand-footer">
+      <div class="footer-container">
+        <p class="footer-copyright">&copy; 2025 Letivo.</p>
+        <!--   <div class="footer-branding">
+          <div class="footer-logo">
+            <i class="fas fa-balance-scale"></i>
+            <span>LineaBlu</span>
+         </div> 
+          
+        </div> -->
+        <div class="footer-links">
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

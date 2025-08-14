@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Saved Quotes</h2>
+    
+    {% if not quotes %}
+    <p>No saved quotes found.</p>
+    {% else %}
+    <div class="quotes-list">
+        {% for quote_id, quote in quotes.items() %}
+        <div class="quote-card">
+            <h3>Quote ID: {{ quote_id }}</h3>
+            <p><strong>Type:</strong> {{ quote.type|title }}</p>
+            <p><strong>Created:</strong> {{ quote.created_at }}</p>
+            
+            {% if quote.client_name %}
+            <p><strong>Client:</strong> {{ quote.client_name }}</p>
+            {% endif %}
+            
+            <p><strong>Total Cost:</strong> ${{ "%.2f"|format(quote.total_cost) }}</p>
+            
+            {% if quote.type == 'integrated' %}
+            <p><strong>Total Hours:</strong> {{ quote.total_hours }}</p>
+            {% endif %}
+            
+            <a href="{{ url_for('quote_detail', quote_id=quote_id) }}" class="btn">View Details</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+</div>
+{% endblock %}
